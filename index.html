@@ -1225,13 +1225,13 @@
     <!-- PUBLICATIONS VIEW -->
     <div class="view active" id="view-papers">
       <div class="section-header">
-        <h1 id="papers-heading" data-en-selected="Selected Papers" data-en-all="All Papers" data-jp-selected="代表論文" data-jp-all="全論文">All Papers</h1>
+        <h1 id="papers-heading" data-en-selected="Selected Papers" data-en-all="All Papers" data-jp-selected="代表論文" data-jp-all="全論文">Selected Papers</h1>
         <div style="display:flex;align-items:center;gap:1.5rem;">
           <span class="section-note" data-en="* equal contribution" data-jp="* 同等貢献">* equal contribution</span>
           <!-- Selected / All toggle -->
           <div class="pub-toggle" role="group" aria-label="Filter publications">
-            <button type="button" class="pub-opt" data-mode="selected" aria-pressed="false" data-en="Selected" data-jp="代表">Selected</button>
-            <button type="button" class="pub-opt active" data-mode="all" aria-pressed="true" data-en="All" data-jp="全て">All</button>
+            <button type="button" class="pub-opt active" data-mode="selected" aria-pressed="true" data-en="Selected" data-jp="代表">Selected</button>
+            <button type="button" class="pub-opt" data-mode="all" aria-pressed="false" data-en="All" data-jp="全て">All</button>
           </div>
         </div>
       </div>
@@ -1669,7 +1669,7 @@ cbTrigger.addEventListener('mouseleave', lightOff);
 
 /* ── Publications toggle: Selected / All ── */
 const pubOpts = document.querySelectorAll('.pub-opt');
-let showAll = true;
+let showAll = false;
 
 function applyPubFilter() {
   const heading = document.getElementById('papers-heading');
@@ -1711,7 +1711,7 @@ pubOpts.forEach(opt => {
   });
 });
 
-// Start in "All" mode (showAll = true)
+// Start in "Selected" mode (showAll = false)
 applyPubFilter();
 
 /* ── About headshot water ripple ── */
